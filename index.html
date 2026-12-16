@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}</style>
+<title>Shadab Shaikh portfolio</title>
+<meta name="claude:search" content="Personal portfolio of Shadab Shaikh, a financial analytics candidate. Browse finance and quant projects such as an LBO model, equity research and volatility forecasting, filter them by area, and copy contact details. Dark animated 3D starfield with teal and violet accents.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: star field behind a single column; hero, figures, filterable project cards, timeline, skills, contact */
+:root{color-scheme:dark;--bg:#070b18;--panel:rgba(18,26,48,.72);--line:rgba(160,180,230,.16);--fg:#eef1fa;--mute:#a3aecb;--a1:#45e0c8;--a2:#a78bfa;
+--disp:"Bricolage Grotesque",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 var(--body);overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
+h1,h2,h3{font-family:var(--disp);line-height:1.12;text-wrap:balance;margin:0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(7,11,24,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:12px}
+nav b{font-family:var(--disp);font-size:18px}
+nav div{display:flex;gap:18px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+nav a{text-decoration:none} nav a:hover{color:var(--a1)}
+header{padding-block:88px 56px;position:relative}
+#surf{position:absolute;right:-20px;top:40px;width:46%;max-width:480px;aspect-ratio:1;pointer-events:none;z-index:-1}
+@media(max-width:900px){#surf{width:80%;opacity:.3}}
+.kicker{font:500 13px var(--mono);color:var(--a1);margin:0 0 16px}
+h1{font-size:clamp(46px,10vw,104px);letter-spacing:-.03em}
+h1 span{display:block;background:linear-gradient(100deg,var(--a1) 30%,var(--a2) 50%,var(--a1) 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
+.lead{font-size:clamp(18px,2.4vw,21px);color:var(--mute);max-width:62ch;margin:22px 0 30px}
+.lead strong{color:var(--fg);font-weight:600}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{font:600 15px var(--body);padding:12px 22px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--fg);text-decoration:none;cursor:pointer;transition:transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--a1)}
+.btn.main{background:var(--a1);border-color:var(--a1);color:#04201c}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.stats div{padding:22px 16px;min-width:0}
+.stats b{display:block;font:700 clamp(20px,3vw,28px) var(--disp);color:var(--a1)}
+.stats small{color:var(--mute)}
+section{padding-block:84px 0}
+h2{font-size:clamp(30px,5vw,44px);margin-bottom:8px}
+.sub{color:var(--mute);margin:0 0 28px;max-width:60ch}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filters button{font:500 14px var(--body);color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.grid{align-items:start;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px;overflow:hidden;transform-style:preserve-3d;transition:transform .25s,border-color .25s}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(69,224,200,.13),transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{border-color:rgba(69,224,200,.55)} .card:hover::after{opacity:1}
+.card.wide{grid-column:1/-1}
+.tag{font:500 12px var(--mono);color:var(--a2)}
+.card h3{font-size:23px}
+.card p{margin:0;color:var(--mute)}
+.figs{display:flex;gap:26px;flex-wrap:wrap;margin-block:4px}
+.figs b{display:block;font:500 22px var(--mono);color:var(--a1)}
+.figs small{color:var(--mute);font-size:12px}
+details{margin-top:auto;position:relative;z-index:1}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+details dl{margin:12px 0 0;font-size:15px}
+dt{font:500 12px var(--mono);color:var(--a2);margin-top:12px}
+dd{margin:2px 0 0;color:var(--mute)}
+dd ul{margin:4px 0 0;padding-left:18px}
+.time{border-left:1px solid var(--line);margin-left:6px;display:grid;gap:34px}
+.time article{position:relative;padding-left:28px}
+.time article::before{content:"";position:absolute;left:-6px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--a1);box-shadow:0 0 14px var(--a1)}
+.time small{font:400 13px var(--mono);color:var(--a2)}
+.time h3{font-size:20px;margin-block:4px}
+.time ul{margin:8px 0 0;padding-left:18px;color:var(--mute);max-width:72ch}
+.time p{margin:0;color:var(--mute);max-width:68ch}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.skills h3{font-size:18px;margin-bottom:12px;color:var(--a1)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:5px 11px;font-size:14px}
+.certs{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.certs li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:13px 0}
+.certs small{color:var(--mute);font-family:var(--mono);white-space:nowrap}
+.contact{margin-block:96px 40px;border:1px solid rgba(69,224,200,.35);border-radius:24px;background:var(--panel);padding:44px 28px}
+.contact p{color:var(--mute);max-width:56ch}
+.mail{font:500 clamp(15px,3vw,22px) var(--mono);overflow-wrap:anywhere;user-select:all;margin:20px 0}
+footer{color:var(--mute);font-size:13px;padding-bottom:40px}
+.js .rise{animation:rise .8s both} @keyframes rise{from{opacity:.001;transform:translateY(26px)}to{opacity:1;transform:none}}
+@media(max-width:760px){.grid,.skills,.certs{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,1fr)}header{padding-block:56px 40px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<nav><div class="wrap"><b>Shadab Shaikh</b><div><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
+
+<main class="wrap">
+<header>
+  <canvas id="surf" aria-hidden="true"></canvas>
+  <p class="kicker rise">MSc Financial Analytics, Queen's University Belfast · GIFT City, Gujarat</p>
+  <h1 class="rise">Shadab<span>Shaikh</span></h1>
+  <p class="lead rise" style="animation-delay:.15s">I love building <strong>valuation models</strong>: turning financial statements into LBO, DCF and comparables views that support a decision. I back that with <strong>quantitative research in Python and R</strong>.</p>
+  <p class="lead rise" style="animation-delay:.22s;margin-top:-14px">My first choices are <strong>private equity, venture capital, private credit and quantitative research</strong>, and I am glad to take on roles in other teams where analysis and clear thinking are useful.</p>
+  <div class="row rise" style="animation-delay:.3s"><a class="btn main" href="#projects">View my projects</a><a class="btn" href="#contact">Get in touch</a></div>
+</header>
+
+<div class="stats">
+  <div><b>Valuation</b><small>LBO, DCF, residual income, comps</small></div>
+  <div><b>Research</b><small>Fama-MacBeth, GARCH, event studies</small></div>
+  <div><b>Code</b><small>Python, R, advanced Excel</small></div>
+  <div><b>Optimisation</b><small>MILP, DEA, machine learning</small></div>
+</div>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <p class="sub">Deal modelling, company valuation, market research and operations analytics. Open any project to see the question, approach and outcome.</p>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="experience">
+  <h2>Work experience</h2>
+  <p class="sub">2.5+ years of experience in recruiting and sales with US clients.</p>
+  <div class="time">
+    <article><small>Feb 2023 to Nov 2024</small><h3>US Healthcare Recruiter, First Connect Health, Ahmedabad</h3><ul><li>Recruited 2 nursing candidates (RNs, LPNs) a week and submitted 36+ profiles to hospitals each month.</li><li>Ran full-cycle recruitment for nursing, allied health, clinical and non-clinical roles across multiple US states.</li><li>Sourced through job portals, LinkedIn, referrals and an ATS, in line with US healthcare hiring standards.</li><li>Screened resumes and interviewed candidates against licensure, certifications, experience and client requirements.</li><li>Coordinated interviews, schedules and follow-ups between candidates and healthcare facilities.</li></ul></article>
+    <article><small>Jul 2025 to Apr 2026</small><h3>Customer Acquisition Specialist, Etech, Ahmedabad</h3><ul><li>Managed sales for a US telecom client, meeting acquisition and compliance targets. Top performer two months in a row.</li><li>Handled inbound and outbound sales, understanding customer needs and recommending suitable products and service plans.</li><li>Identified and prevented fraud by verifying customer information, detecting suspicious patterns and following risk protocols.</li><li>Worked in a specialised breach-handling team, managing data and security cases and taking immediate corrective action to US compliance standards.</li></ul></article>
+  </div>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <p class="sub">From high school to postgraduate finance.</p>
+  <div class="time">
+    <article><small>Completed Jun 2022</small><h3>Class XII (HSC), Ashiya High School, GSEB, Ahmedabad</h3><p>Higher secondary education.</p></article>
+    <article><small>Completed Apr 2025</small><h3>Bachelor of Computer Applications, GLS University, Ahmedabad</h3><p>The programming base behind my research pipelines.</p></article>
+    <article><small>Expected Dec 2026</small><h3>MSc Financial Analytics, Queen's University Belfast</h3><p>Currently pursuing. Academic Group Representative, leading a six-member team across group projects.</p></article>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <p class="sub">What I use to get from raw data to a recommendation.</p>
+  <div class="skills">
+    <div><h3>Finance and valuation</h3><div class="chips"><span>LBO</span><span>Three-statement</span><span>Financial modelling</span><span>DCF</span><span>Residual income</span><span>Comps and precedents</span><span>Waterfall structures</span><span>Debt schedules</span><span>WACC and CAPM</span><span>Scenario and sensitivity analysis</span><span>Equity research</span><span>Derivatives pricing</span></div></div>
+    <div><h3>Quant and econometrics</h3><div class="chips"><span>Time series</span><span>OLS</span><span>GARCH</span><span>ARIMAX</span><span>Fama-MacBeth</span><span>Event study</span><span>Monte Carlo simulation</span><span>Machine learning</span><span>Logistic regression</span><span>Text and sentiment analysis</span><span>MILP optimisation</span><span>DEA and AHP</span></div></div>
+    <div><h3>Tools</h3><div class="chips"><span>Python</span><span>R</span><span>Advanced Excel</span><span>Bloomberg Terminal</span><span>Capital IQ</span><span>pandas</span><span>NumPy</span><span>statsmodels</span><span>tidyverse</span><span>rugarch</span><span>JavaScript</span><span>Java</span><span>C/C++ (intermediate)</span><span>Angular (beginner)</span></div></div>
+  </div>
+  <p class="sub" style="margin-top:26px">Languages: English, Hindi, Gujarati, Bengali.</p>
+</section>
+
+<section>
+  <h2>Certifications</h2>
+  <ul class="certs">
+    <li>AI and ML Applications to Finance, GIFT IFI<small>Sep 2026</small></li>
+    <li>Bloomberg Market Concepts<small>Oct 2026</small></li>
+    <li>Private Equity and Venture Capital, Bocconi (coursework)<small>Jun 2026</small></li>
+    <li>Intermediate R for Finance, DataCamp<small>Mar 2026</small></li>
+    <li>Strategies to Manage Risk in Organizations, PMI<small>Jun 2026</small></li>
+    <li>Management and Leadership Level 5, CMI<small>Oct 2026</small></li>
+  </ul>
+</section>
+
+<div class="contact" id="contact">
+  <h2>Let's talk</h2>
+  <p>I'm looking for an internship or full-time role in private equity, venture capital, private credit or quantitative research.</p>
+  <div class="mail" id="mail">shadabshaikhfr@gmail.com</div>
+  <p>Alternate email: <span style="user-select:all;color:var(--fg);overflow-wrap:anywhere">shadabsince0503@gmail.com</span></p>
+  <div class="row"><button class="btn main" id="copy" type="button">Copy email</button><a class="btn" href="https://www.linkedin.com/in/shadab-shaikh-342254344" target="_blank" rel="noopener">Open LinkedIn</a></div>
+</div>
+<footer>© 2026 Shadab Shaikh</footer>
+</main>
+
+<script>
+/* ===== EDIT YOUR PROJECTS HERE =====
+   c category, t title, s summary, f [figure,label], q question, a key work bullets, r result, k tools, w full width */
+const P=[
+ {
+  "c": "PE and valuation",
+  "t": "Skechers take-private LBO",
+  "s": "A retrospective study of the 2025 take-private by 3G Capital and the Greenberg family, with an Excel LBO model and 10-page deal book.",
+  "f": [
+   [
+    "$9.42bn",
+    "enterprise value"
+   ],
+   [
+    "7.79x",
+    "EV / EBITDA"
+   ],
+   [
+    "17.8%",
+    "base-case IRR"
+   ],
+   [
+    "2.27x",
+    "MOIC"
+   ]
+  ],
+  "q": "Does a $63.00 per share take-private clear a 15% return hurdle?",
+  "a": [
+   "Built an Excel LBO model and a 10-page deal book for the take-private at $63.00 per share.",
+   "Structured $4.22bn of debt across Term Loan A, senior subordinated notes and a PIK note, with $3.17bn of 3G equity and a $1.91bn founder rollover.",
+   "Projected a five-year cash sweep with exit at the entry multiple, repaying 98.9% of Term Loan A.",
+   "Cross-checked with a DCF (9.5% WACC, 3.0% terminal growth) and 25-case sensitivity grids."
+  ],
+  "r": "The base case clears the hurdle. Net leverage falls from 3.37x to 1.20x, and 75% of value creation comes from EBITDA growth. DCF value is $67.24, 6.7% above the offer. Sensitivities put IRR between 6.6% and 23.9%.",
+  "k": "Excel",
+  "w": 1
+ },
+ {
+  "c": "PE and valuation",
+  "t": "Bharat Forge valuation model",
+  "s": "A 12-tab integrated model blending four valuation methods across bear, base and bull scenarios.",
+  "f": [
+   [
+    "INR 739",
+    "blended value per share"
+   ],
+   [
+    "INR 1,890",
+    "market price, 17 Sep 2026"
+   ],
+   [
+    "SELL",
+    "model rating"
+   ]
+  ],
+  "q": "What is Bharat Forge worth compared with its market price?",
+  "a": [
+   "Built a 12-tab integrated model covering financials, ratios, DCF, residual income, multiples and comps.",
+   "Standardised FY22 to FY26 consolidated statements from Capital IQ.",
+   "Valued the company four ways and blended them 40/20/20/20, with a CAPM cost of equity of 14.06%.",
+   "Added a bear, base and bull switch, a football field chart and model integrity checks."
+  ],
+  "r": "The blended value sits about 61% below the market price. DCF gives INR 429, residual income INR 327, historical multiples INR 1,417 and peers INR 1,094.",
+  "k": "Excel, Capital IQ data",
+  "w": 0
+ },
+ {
+  "c": "PE and valuation",
+  "t": "Aether Industries equity research",
+  "s": "An analyst report on FY25 performance, intrinsic value and peer valuation in specialty chemicals.",
+  "f": [
+   [
+    "+40.2%",
+    "FY25 revenue growth"
+   ],
+   [
+    "INR 252",
+    "DCF value per share"
+   ],
+   [
+    "INR 1,085",
+    "market price"
+   ]
+  ],
+  "q": "Does Aether's growth justify its valuation?",
+  "a": [
+   "Analysed FY25 against FY24 income statement and balance sheet performance.",
+   "Built a five-year FCFF DCF (FY26 to FY30) at a 12% WACC.",
+   "Compared valuation with Gujarat Fluorochemicals, Navin Fluorine, Deepak Nitrite, Atul and Aarti Industries.",
+   "Reconciled discrepancies in reported figures in a data verification section."
+  ],
+  "r": "EBITDA rose 71.8% and profit 92.0%, but the 64.4x P/E is the richest in the peer set and the DCF sits far below the market price. Concluded HOLD / MONITOR, watching ROCE and site commissioning.",
+  "k": "DCF, peer comparison, statement analysis",
+  "w": 0
+ },
+ {
+  "c": "Quant research",
+  "t": "Momentum and illiquidity in the Nifty 200",
+  "s": "Testing whether momentum, illiquidity and reversal signals predict next-month returns in Indian equities.",
+  "f": [
+   [
+    "Nifty 200",
+    "universe"
+   ],
+   [
+    "Jan–Oct 2026",
+    "out-of-sample hold-out"
+   ]
+  ],
+  "q": "Can past returns and liquidity predict next month's returns?",
+  "a": [
+   "Built an R pipeline on daily Nifty 200 prices with Indian factor data from IIMA.",
+   "Constructed momentum, Amihud illiquidity and reversal signals, with price filters and winsorisation.",
+   "Set up quintile long-short sorts and Fama-MacBeth regressions.",
+   "Ran factor alpha regressions with Newey-West errors (6 lags) and a Jan to Oct 2026 hold-out."
+  ],
+  "r": "A research pipeline that tests the signals with quintile long-short sorts, Fama-MacBeth and factor alpha regressions using Newey-West errors.",
+  "k": "R, tidyverse, sandwich, lmtest",
+  "w": 1
+ },
+ {
+  "c": "Quant research",
+  "t": "META return and volatility forecasting",
+  "s": "Six models against a hard benchmark on 5-day returns, plus a GARCH volatility forecast.",
+  "f": [
+   [
+    "3,536",
+    "daily observations"
+   ],
+   [
+    "0.012",
+    "GARCH volatility RMSE"
+   ]
+  ],
+  "q": "Can any model forecast 5-day returns better than assuming zero?",
+  "a": [
+   "Prepared 3,536 daily observations from May 2012 to July 2026.",
+   "Benchmarked six forecasting approaches, including random forest (500 trees) and ARIMAX.",
+   "Held out the last 200 trading days for testing.",
+   "Modelled 5-day volatility with GARCH(1,1) and Student t errors."
+  ],
+  "r": "No model beat the zero forecast (RMSE 0.0564), consistent with market efficiency. Volatility was far more tractable: RMSE 0.012, MAE 0.009.",
+  "k": "R, rugarch, forecast, randomForest",
+  "w": 0
+ },
+ {
+  "c": "Quant research",
+  "t": "FOMC tone and bank stocks",
+  "s": "An event study asking whether Federal Reserve language moves financial stocks.",
+  "f": [
+   [
+    "23",
+    "statements"
+   ],
+   [
+    "0.76",
+    "p-value"
+   ]
+  ],
+  "q": "Does the tone of FOMC statements explain bank sector abnormal returns?",
+  "a": [
+   "Scraped 23 FOMC statements from the Federal Reserve website in Python.",
+   "Scored each statement's tone with a Loughran-McDonald style word list.",
+   "Estimated abnormal returns of XLF against SPY using a 120-day window and three-day CARs.",
+   "Tested the tone effect with HC3 robust OLS and a 2,000-shuffle permutation test."
+  ],
+  "r": "No significant tone effect (N = 21, R squared 0.008). The small sample and proxy dictionary limit the conclusion.",
+  "k": "Python, BeautifulSoup, statsmodels",
+  "w": 0
+ },
+ {
+  "c": "Quant research",
+  "t": "Titan Company FX exposure",
+  "s": "A three-factor regression measuring how currency and gold affect Titan's share price.",
+  "f": [
+   [
+    "1.25",
+    "market beta"
+   ],
+   [
+    "+0.45",
+    "FX exposure, p = 0.023"
+   ]
+  ],
+  "q": "How sensitive is Titan's stock to the rupee?",
+  "a": [
+   "Modelled about 300 weekly returns from April 2019 to April 2025.",
+   "Extended the capital market approach to Nifty 50, USD/INR and gold factors.",
+   "Checked Durbin-Watson, Breusch-Pagan, Jarque-Bera and VIF diagnostics.",
+   "Applied Newey-West HAC errors (4 lags) for reliable inference."
+  ],
+  "r": "A weaker rupee coincided with higher Titan returns, against the expected sign. Gold was not significant.",
+  "k": "R, lmtest, sandwich, ggplot2",
+  "w": 0
+ },
+ {
+  "c": "Derivatives",
+  "t": "Put-call parity in NIFTY options during COVID-19",
+  "s": "A six-member group study of option pricing breakdown in the 2020 crash.",
+  "f": [
+   [
+    "~9x",
+    "rise in parity deviation"
+   ],
+   [
+    "INR 1,113",
+    "average deviation in crash"
+   ]
+  ],
+  "q": "Did the crash create real arbitrage opportunities?",
+  "a": [
+   "Filtered NIFTY 50 options to 0.8 to 1.2 moneyness for January to June 2020.",
+   "Compared observed and parity-implied call prices before, during and after the crash.",
+   "Studied the implied volatility smile on 23 March 2020, the circuit breaker day.",
+   "Assessed a reversal arbitrage strategy with transaction costs, slippage and margin."
+  ],
+  "r": "Deviations rose from INR 124 to INR 1,113 and implied volatility from 0.258 to 0.849. Position limits, margin hikes and circuit breakers made it phantom arbitrage.",
+  "k": "R, NSE options data",
+  "w": 0
+ },
+ {
+  "c": "Derivatives",
+  "t": "Derivatives and options modelling",
+  "s": "Futures pricing, option strategies, lattice pricing and stochastic simulation.",
+  "f": [
+   [
+    "1,000",
+    "binomial tree steps"
+   ],
+   [
+    "10,000",
+    "simulated paths"
+   ]
+  ],
+  "q": "How do the core pricing tools behave when built from scratch?",
+  "a": [
+   "Analysed futures cost of carry and implied dividend yield.",
+   "Plotted the payoff of a three-leg option strategy.",
+   "Priced a European call on a 1,000-step binomial tree.",
+   "Applied Itô's lemma and ran a 10,000-path GBM simulation with a normality test."
+  ],
+  "r": "The simulated G = S² is right-skewed and rejects normality, consistent with a lognormal process.",
+  "k": "Python, NumPy, SciPy, matplotlib",
+  "w": 0
+ },
+ {
+  "c": "Operations and analytics",
+  "t": "Energy procurement with supplier alliances",
+  "s": "A mixed integer linear programme minimising procurement cost for GreenGrid Energy.",
+  "f": [
+   [
+    "50",
+    "suppliers in largest case"
+   ],
+   [
+    "~0.1%",
+    "optimality gap"
+   ]
+  ],
+  "q": "How should energy be bought at lowest cost under contract and concentration rules?",
+  "a": [
+   "Formulated a mixed integer linear programme with minimum contract commitments.",
+   "Added supplier concentration caps, alliance caps and a 120% pricing fairness constraint.",
+   "Tested instances of up to 50 suppliers and 400 periods.",
+   "Compared the HiGHS and GLPK solvers on solve time and feasibility."
+  ],
+  "r": "HiGHS solved all three sizes, while GLPK found no feasible solution on the medium or large cases.",
+  "k": "R, ompr, HiGHS, GLPK",
+  "w": 0
+ },
+ {
+  "c": "Operations and analytics",
+  "t": "Last-mile delivery, hospital efficiency and vendor selection",
+  "s": "A three-part group project where I was analytics lead.",
+  "f": [
+   [
+    "INR 2,405",
+    "routing net benefit"
+   ],
+   [
+    "0.073 s",
+    "local search runtime"
+   ]
+  ],
+  "q": "How can routing, hospital performance and vendor choice be optimised?",
+  "a": [
+   "Served as analytics lead on a three-part group project.",
+   "Optimised SwiftKart delivery routes with two-stage knapsack and 2-opt, comparing local search and a genetic algorithm.",
+   "Evaluated hospitals using AHP criteria weights and DEA (BCC and CCR).",
+   "Selected e-commerce vendors through strategic scoring and Pareto analysis within INR 500 lakh."
+  ],
+  "r": "Local search beat the genetic algorithm on large data (INR 2,405 vs 2,246, in 0.073 s vs 3.8 s). Vendors B and C formed the best portfolio.",
+  "k": "AHP, DEA, Pareto analysis",
+  "w": 0
+ },
+ {
+  "c": "Operations and analytics",
+  "t": "Airline customer review analysis",
+  "s": "Text mining and classification to predict whether passengers recommend an airline.",
+  "f": [
+   [
+    "6,178",
+    "reviews"
+   ],
+   [
+    "5",
+    "service ratings"
+   ]
+  ],
+  "q": "What drives a passenger to recommend an airline?",
+  "a": [
+   "Examined 6,178 reviews with five 1–5 service ratings and free-text comments.",
+   "Built TF-IDF features and compared lexicon with LLM sentiment.",
+   "Trained and tuned logistic regression and decision tree classifiers.",
+   "Checked whether rating patterns held before and after 2022."
+  ],
+  "r": "Tested ratings-only, text-only and combined models with tuning and robustness checks, noting limits such as class imbalance, negation and sarcasm.",
+  "k": "Python, TF-IDF, logistic regression, decision trees",
+  "w": 0
+ },
+ {
+  "c": "Operations and analytics",
+  "t": "QUB GIFT City Datathon 2026",
+  "s": "An allocation recommendation for Gujarat's tourism budget.",
+  "f": [
+   [
+    "Rs 6,500 Cr",
+    "budget"
+   ],
+   [
+    "22",
+    "teams"
+   ]
+  ],
+  "q": "How should Gujarat allocate its tourism budget?",
+  "a": [
+   "Took part in the Queen's University Belfast GIFT City Datathon 2026.",
+   "Addressed the allocation of Gujarat's Rs 6,500 Crore tourism budget.",
+   "Recommended how the budget should be allocated."
+  ],
+  "r": "Selected among 22 teams.",
+  "k": "Data analysis",
+  "w": 0
+ }
+];
+
+document.documentElement.classList.add("js");
+const grid=document.getElementById("grid"),filters=document.getElementById("filters");
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function show(cat){
+  const list=P.filter(p=>cat==="All"||p.c===cat);
+  grid.innerHTML=list.map((p,i)=>`<article class="card rise${p.w||(i===list.length-1&&list.reduce((n,q)=>n+(q.w?2:1),0)%2)?" wide":""}" style="animation-delay:${i*60}ms"><span class="tag">${p.c}</span><h3>${p.t}</h3><p>${p.s}</p>${p.f.length?`<div class="figs">${p.f.map(f=>`<div><b>${f[0]}</b><small>${f[1]}</small></div>`).join("")}</div>`:""}<details><summary>Project details</summary><dl><dt>Question</dt><dd>${p.q}</dd><dt>Key work</dt><dd><ul>${p.a.map(x=>`<li>${x}</li>`).join("")}</ul></dd><dt>Outcome</dt><dd>${p.r}</dd><dt>Tools</dt><dd>${p.k}</dd></dl></details></article>`).join("");
+  [...filters.children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===cat));
+  if(!calm&&matchMedia("(hover:hover)").matches)grid.querySelectorAll(".card").forEach(c=>{
+    c.addEventListener("animationend",()=>c.classList.remove("rise"));
+    c.onpointermove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,k=c.classList.contains("wide")?2:5;
+      c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%");
+      c.style.transform=`perspective(900px) rotateX(${(.5-y)*k}deg) rotateY(${(x-.5)*k}deg)`};
+    c.onpointerleave=()=>c.style.transform="";
+  });
+}
+["All",...new Set(P.map(p=>p.c))].forEach(n=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=()=>show(n);filters.append(b)});
+show("All");
+
+
+document.getElementById("copy").onclick=e=>{const b=e.target,sel=()=>{getSelection().selectAllChildren(document.getElementById("mail"));b.textContent="Email selected"};
+  try{navigator.clipboard.writeText("shadabshaikhfr@gmail.com").then(()=>b.textContent="Email copied",sel)}catch(_){sel()}};
+
+/* ===== 3D star field with glitter ===== */
+const cv=document.getElementById("sky"),g=cv.getContext("2d");let W,H,stars,mx=0,my=0,tx=0,ty=0;
+function size(){const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;g.setTransform(r,0,0,r,0,0);
+  stars=Array.from({length:Math.min(650,W*H/1800|0)},()=>({x:(Math.random()-.5)*2,y:(Math.random()-.5)*2,z:Math.random(),p:Math.random()*6.28,teal:Math.random()<.45,big:Math.random()<.035}))}
+function draw(t){
+  g.clearRect(0,0,W,H);mx+=(tx-mx)*.04;my+=(ty-my)*.04;
+  const drift=calm?0:t*.000012,sc=scrollY*.00012;
+  for(const s of stars){
+    let z=((s.z-drift-sc)%1+1)%1*.92+.08;
+    const x=W/2+(s.x-mx*.12)*W*.34/z,y=H/2+(s.y-my*.12)*H*.34/z;
+    if(x<0||x>W||y<0||y>H)continue;
+    const tw=calm?.8:.6+.4*Math.sin(t*.002+s.p*5),a=Math.min(1,(1-z)*1.4)*tw,r=(1-z)*1.6+.3;
+    g.fillStyle=g.strokeStyle=s.teal?`rgba(69,224,200,${a})`:`rgba(167,139,250,${a})`;
+    g.beginPath();g.arc(x,y,r,0,6.29);g.fill();
+    if(s.big){const l=r*6*tw;g.lineWidth=.7;g.beginPath();g.moveTo(x-l,y);g.lineTo(x+l,y);g.moveTo(x,y-l);g.lineTo(x,y+l);g.stroke()}
+  }
+  if(!calm)requestAnimationFrame(draw)}
+addEventListener("resize",()=>{size();if(calm)draw(0)});
+addEventListener("pointermove",e=>{tx=e.clientX/W-.5;ty=e.clientY/H-.5});
+size();requestAnimationFrame(draw);
+
+/* ===== rotating 3D surface in the hero ===== */
+const sf=document.getElementById("surf"),h=sf.getContext("2d"),N=22;
+function surf(t){
+  const S=sf.clientWidth,r=Math.min(devicePixelRatio||1,2);if(sf.width!==(S*r|0)){sf.width=sf.height=S*r}
+  h.setTransform(r,0,0,r,0,0);h.clearRect(0,0,S,S);
+  const T=calm?0:t*.001,a=T*.18+mx,ca=Math.cos(a),sa=Math.sin(a),tilt=.55+my*.4,ct=Math.cos(tilt),st=Math.sin(tilt);
+  const pts=[];
+  for(let i=0;i<=N;i++){pts[i]=[];for(let j=0;j<=N;j++){
+    const x=i/N*2-1,z=j/N*2-1,y=.34*(x*x-.4)+.14*Math.sin(3*z+T)*Math.cos(2*x+T*.7);
+    const X=x*ca-z*sa,Z=x*sa+z*ca,Y=y*ct-Z*st,D=y*st+Z*ct,k=3.2/(3.2+D);
+    pts[i][j]=[S/2+X*k*S*.33,S/2-Y*k*S*.33,k]}}
+  h.lineWidth=.6;h.strokeStyle="rgba(167,139,250,.28)";h.beginPath();
+  for(let i=0;i<=N;i++)for(let j=0;j<=N;j++){const p=pts[i][j];if(i<N){h.moveTo(p[0],p[1]);h.lineTo(pts[i+1][j][0],pts[i+1][j][1])}if(j<N){h.moveTo(p[0],p[1]);h.lineTo(pts[i][j+1][0],pts[i][j+1][1])}}
+  h.stroke();h.fillStyle="rgba(69,224,200,.85)";
+  for(const row of pts)for(const p of row){h.beginPath();h.arc(p[0],p[1],p[2]*1.3,0,6.29);h.fill()}
+  if(!calm)requestAnimationFrame(surf)}
+requestAnimationFrame(surf);
+if(calm)addEventListener("resize",()=>surf(0));
+</script>
+</body>
+</html>
